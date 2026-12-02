@@ -471,6 +471,30 @@
     .pricing-grid{grid-template-columns:1fr;}
     .proof-grid{grid-template-columns:1fr;gap:24px;}
   }
+
+  /* ---------- BUY BUTTONS (hidden until BUY_BUTTONS_ON) ---------- */
+  .price-buy{display:none;flex-direction:column;gap:8px;margin-top:18px;}
+  .buy-on .price-buy{display:flex;}
+  .buy-btn{
+    width:100%;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13.5px;
+    background:var(--pin);color:var(--paper);border:1.5px solid var(--pin);
+    padding:13px 14px;border-radius:3px;cursor:pointer;transition:background 0.15s ease;
+  }
+  .buy-btn:hover{background:var(--pin-dark);border-color:var(--pin-dark);}
+  .buy-btn.alt{background:transparent;color:var(--pin);}
+  .buy-btn.alt:hover{background:rgba(232,84,42,0.08);}
+  .buy-dialog{
+    border:none;border-radius:6px;padding:0;width:min(460px,calc(100vw - 32px));
+    background:var(--paper);color:var(--ink);box-shadow:0 24px 60px -24px rgba(21,23,28,0.5);
+  }
+  .buy-dialog::backdrop{background:rgba(21,23,28,0.55);}
+  .buy-head{background:var(--ink);color:var(--paper);padding:18px 22px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+  .buy-head .bh-title{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:0.02em;line-height:1;}
+  .buy-head .bh-sub{font-family:'IBM Plex Mono',monospace;font-size:12px;opacity:0.85;margin-top:6px;}
+  .buy-close{background:none;border:none;color:var(--paper);font-size:22px;line-height:1;cursor:pointer;padding:0 2px;}
+  .buy-body{padding:22px;}
+  .radio-row{display:flex;gap:16px;flex-wrap:wrap;font-size:14.5px;}
+  .radio-row label{display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-family:'IBM Plex Sans',sans-serif;font-size:14.5px;color:var(--ink);margin:0;}
 </style>
 <script src="https://www.google.com/recaptcha/api.js?render=6LcLhpItAAAAAJMqOPvhZ8_lLzyIS2pglK_BxlpE"></script>
 </head>
@@ -658,6 +682,9 @@
           <li>Your brand kit (logo, colors, style) for post graphics</li>
         </ul>
         <div class="price-best">Best for: getting the fundamentals right, fast. Also the first step for every monthly plan.</div>
+        <div class="price-buy">
+          <button type="button" class="buy-btn" data-plan="foundation" data-billing="once">Get started</button>
+        </div>
       </div>
       <div class="price-card popular">
         <div class="price-badge">Most popular</div>
@@ -676,6 +703,10 @@
           <li>Alerts when Google or the public edits your profile</li>
         </ul>
         <div class="price-best">Best for: ongoing visibility &amp; steady lead flow.</div>
+        <div class="price-buy">
+          <button type="button" class="buy-btn" data-plan="growth" data-billing="monthly">Start monthly</button>
+          <button type="button" class="buy-btn alt" data-plan="growth" data-billing="annual">Pay yearly, setup waived</button>
+        </div>
       </div>
       <div class="price-card">
         <div class="price-name">Dominate</div>
@@ -691,6 +722,10 @@
           <li>Dedicated strategy call</li>
         </ul>
         <div class="price-best">Best for: multi-location or competitive markets. Additional locations quoted per site.</div>
+        <div class="price-buy">
+          <button type="button" class="buy-btn" data-plan="dominate" data-billing="monthly">Start monthly</button>
+          <button type="button" class="buy-btn alt" data-plan="dominate" data-billing="annual">Pay yearly, setup waived</button>
+        </div>
       </div>
     </div>
     <div class="pricing-note">Every client starts with the one-time Foundation setup (waived when you prepay a year of Growth or Dominate). Monthly plans then run month-to-month &mdash; no long-term contract. Not sure which fits? <a href="#audit">Run your free audit first</a> &mdash; we'll recommend a tier based on what we find.</div>
@@ -707,6 +742,91 @@
         document.getElementById('founding-left').textContent = FOUNDING_LEFT;
         document.getElementById('founding-total').textContent = FOUNDING_TOTAL;
       }
+    })();
+  </script>
+  <dialog class="buy-dialog" id="buyDialog">
+    <div class="buy-head">
+      <div><div class="bh-title" id="buyTitle">Get started</div><div class="bh-sub" id="buyPrice"></div></div>
+      <button type="button" class="buy-close" id="buyClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="buy-body">
+      <form id="buyForm" novalidate>
+        <div class="field"><label for="buy_business">Business name</label><input type="text" id="buy_business" name="business_name" required></div>
+        <div class="field"><label for="buy_email">Your email</label><input type="email" id="buy_email" name="client_email" placeholder="you@yourbusiness.com" required></div>
+        <div class="field"><label for="buy_address">Business address or city</label><input type="text" id="buy_address" name="address" placeholder="Street, city, state" required></div>
+        <div class="field"><label>Already on Google Maps with a Business Profile?</label>
+          <div class="radio-row">
+            <label><input type="radio" name="has_gbp" value="yes" checked> Yes</label>
+            <label><input type="radio" name="has_gbp" value="no"> No, we need one</label>
+            <label><input type="radio" name="has_gbp" value="unsure"> Not sure</label>
+          </div>
+        </div>
+        <input type="text" name="hp" class="hp" tabindex="-1" autocomplete="off">
+        <button type="submit" class="submit-btn" id="buySubmit"><span class="btn-text">Continue to secure checkout</span><span class="spinner"></span></button>
+        <div class="form-foot">Payment is handled by Stripe. Monthly plans can be cancelled any time.</div>
+        <div class="msg" id="buyMsg"></div>
+      </form>
+    </div>
+  </dialog>
+  <script>
+    /* Buy buttons. Keep BUY_BUTTONS_ON false until Stripe is live and the Make scenario
+       "Public - Site Checkout" is switched on. Add ?buy=preview to the address to see them
+       without sending anything. */
+    (function(){
+      var BUY_BUTTONS_ON = false;
+      var CHECKOUT_URL = 'https://hook.us2.make.com/ww9wr29ys6k46g5dbpyi4wj8d68d48ps';
+      var preview = /[?&]buy=preview\b/.test(location.search);
+      var sec = document.getElementById('pricing');
+      if (!BUY_BUTTONS_ON && !preview) return;
+      sec.classList.add('buy-on');
+      var dlg = document.getElementById('buyDialog');
+      var form = document.getElementById('buyForm');
+      var msg = document.getElementById('buyMsg');
+      var submit = document.getElementById('buySubmit');
+      var current = null;
+      var NAMES = {foundation:'Foundation', growth:'Growth', dominate:'Dominate'};
+      function priceText(btn){
+        var card = btn.closest('.price-card');
+        var founding = sec.classList.contains('founding-on');
+        var pick = function(el){ if(!el) return ''; var x = el.querySelector(founding ? '.p-founding' : '.p-std'); return (x || el).textContent.trim(); };
+        var plan = btn.getAttribute('data-plan'), billing = btn.getAttribute('data-billing');
+        if (plan === 'foundation') return pick(card.querySelector('.price-amt')) + ' one-time';
+        if (billing === 'annual') return pick(card.querySelector('.price-annual')).replace(/^Or\s+/,'').split(/\s+—/)[0] + ', setup fee waived';
+        return pick(card.querySelector('.price-amt')) + '/mo + one-time Foundation setup';
+      }
+      function showMsg(text, kind){ msg.textContent = text; msg.className = 'msg show ' + kind; }
+      sec.querySelectorAll('.buy-btn').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          current = {plan: btn.getAttribute('data-plan'), billing: btn.getAttribute('data-billing')};
+          document.getElementById('buyTitle').textContent = NAMES[current.plan] + (current.billing === 'annual' ? ' (yearly)' : current.billing === 'monthly' ? ' (monthly)' : '');
+          document.getElementById('buyPrice').textContent = priceText(btn);
+          msg.className = 'msg';
+          if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+        });
+      });
+      document.getElementById('buyClose').addEventListener('click', function(){ dlg.close ? dlg.close() : dlg.removeAttribute('open'); });
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var fd = new FormData(form);
+        var name = (fd.get('business_name')||'').trim(), email = (fd.get('client_email')||'').trim(), addr = (fd.get('address')||'').trim();
+        if (!name || !addr || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { showMsg('Please fill in your business name, email and address.', 'error'); return; }
+        if (!BUY_BUTTONS_ON) { showMsg('Preview only: checkout is not switched on yet, so nothing was sent.', 'success'); return; }
+        var params = new URLSearchParams({
+          plan: current.plan, billing: current.billing, business_name: name, client_email: email,
+          address: addr, has_gbp: fd.get('has_gbp') || 'yes', hp: fd.get('hp') || ''
+        });
+        submit.disabled = true; submit.classList.add('loading');
+        fetch(CHECKOUT_URL, {method:'POST', body: params})
+          .then(function(r){ return r.json().catch(function(){ return {}; }); })
+          .then(function(d){
+            if (d && d.checkout_url) { window.location.href = d.checkout_url; return; }
+            throw new Error('no checkout url');
+          })
+          .catch(function(){
+            submit.disabled = false; submit.classList.remove('loading');
+            showMsg("Something went wrong starting checkout. Email hello@packrank.net and we'll get you set up.", 'error');
+          });
+      });
     })();
   </script>
 </section>
