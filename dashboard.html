@@ -225,7 +225,8 @@
 
   .roi-kw-list{display:flex;flex-direction:column;gap:10px;}
   .roi-kw-row{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--paper-2);border-radius:4px;font-size:13.5px;}
-  .roi-kw-rank{font-family:'IBM Plex Mono',monospace;font-weight:600;}
+  .roi-kw-rank{font-family:'IBM Plex Mono',monospace;font-weight:600;text-align:right;}
+  .roi-kw-sub{display:block;font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:12px;color:var(--ink-soft);margin-top:2px;}
 
   .roi-share-note{font-size:12px;color:var(--ink-soft);padding:16px 32px;background:var(--paper-2);}
 
@@ -887,10 +888,18 @@
 
     // Sort oldest to newest, then match each rank snapshot to a same-date
     // citation snapshot where one exists (the two scenarios run independently).
-    const sorted = rankSnapshots.slice().sort((a,b) => (a.snapshot_date || '').localeCompare(b.snapshot_date || ''));
+    // Snapshots from before Dec 2026 measured rank only from the business's own
+    // location, which overstated visibility. Once 5-spot snapshots exist, only
+    // those are used, so the first 5-spot snapshot becomes the baseline.
+    const newMethod = rankSnapshots.filter(s => s && s.rank_method);
+    const usable = newMethod.length ? newMethod : rankSnapshots;
+    const sorted = usable.slice().sort((a,b) => (a.snapshot_date || '').localeCompare(b.snapshot_date || ''));
     const rows = sorted.map(snap => {
       const avgRank = avgRankForSnapshot(snap);
-      const citeMatch = citationSnapshots.find(c => c.snapshot_date === snap.snapshot_date);
+      const month = (snap.snapshot_date || '').slice(0, 7);
+      const citeMatch = citationSnapshots.find(c => c.snapshot_date === snap.snapshot_date)
+        || citationSnapshots.filter(c => (c.snapshot_date || '').slice(0, 7) === month)
+             .sort((x, y) => (y.snapshot_date || '').localeCompare(x.snapshot_date || ''))[0];
       const citeScore = citeMatch ? citeMatch.citation_score : null;
       return {
         date: snap.snapshot_date,
@@ -908,8 +917,15 @@
     const isBaseline = rows.length === 1;
 
     const keywordRows = [1,2,3,4,5]
-      .map(i => ({ label: latest.snap['keyword_' + i + '_label'], rank: latest.snap['keyword_' + i + '_rank'] }))
-      .filter(k => k.label && k.rank !== 'n/a');
+      .map(i => ({ label: latest.snap['keyword_' + i + '_label'], rank: latest.snap['keyword_' + i + '_rank'],
+                   door: latest.snap['keyword_' + i + '_door'], top3: latest.snap['keyword_' + i + '_top3'],
+                   spots: latest.snap['keyword_' + i + '_spots'] }))
+      .filter(k => k.label && k.rank !== 'n/a' && String(k.spots) !== '0');
+    const isFiveSpot = !!latest.snap.rank_method;
+    const doorText = d => (!d || d === 'n/a') ? '—' : (Number(d) >= 21 ? 'not in top 20' : '#' + esc(d));
+    const kwRowHtml = k => isFiveSpot
+      ? `<div class="roi-kw-row"><span>${esc(k.label)}<span class="roi-kw-sub">Near your location: ${doorText(k.door)}</span></span><span class="roi-kw-rank">Top 3 in ${esc(k.top3)} of ${esc(k.spots)} spots<span class="roi-kw-sub">avg. position ${Number(k.rank) >= 21 ? 'not in top 20' : '#' + esc(k.rank)}</span></span></div>`
+      : `<div class="roi-kw-row"><span>${esc(k.label)}</span><span class="roi-kw-rank">${k.rank === 'not in visible results' ? 'Not visible' : '#' + esc(k.rank)}</span></div>`;
 
     const historyRows = rows.slice().reverse().map(r => `
       <tr>
@@ -938,7 +954,7 @@
           <div class="roi-metric">
             <div class="roi-metric-label">Avg. Search Rank</div>
             <div class="roi-metric-val">${fmtRank(latest.avgRank)}</div>
-            <div class="roi-metric-sub">${!isBaseline ? deltaBadge(previous.avgRank !== null && latest.avgRank !== null ? -latest.avgRank : null, previous.avgRank !== null ? -previous.avgRank : null) : 'across tracked keywords'}</div>
+            <div class="roi-metric-sub">${!isBaseline ? deltaBadge(previous.avgRank !== null && latest.avgRank !== null ? -latest.avgRank : null, previous.avgRank !== null ? -previous.avgRank : null) : (isFiveSpot ? 'avg. across 5 spots per keyword' : 'across tracked keywords')}</div>
           </div>
           <div class="roi-metric">
             <div class="roi-metric-label">Reviews</div>
@@ -955,7 +971,9 @@
         <div class="roi-section">
           <h3>Current keyword rankings</h3>
           <div class="roi-kw-list">
-            ${keywordRows.map(k => `<div class="roi-kw-row"><span>${esc(k.label)}</span><span class="roi-kw-rank">${k.rank === 'not in visible results' ? 'Not visible' : '#' + esc(k.rank)}</span></div>`).join('') || '<div class="roi-empty">No keywords tracked yet.</div>'}
+            ${keywordRows.map(kwRowHtml).join('') || '<div class="roi-empty">No keywords tracked yet.</div>'}
+          </div>
+          <div style="font-size:12.5px;color:var(--ink-soft);margin-top:12px;">${isFiveSpot ? 'Each search is checked from 5 spots: your location plus 4 points about 5 miles north, south, east and west. Average position counts &ldquo;not in the top 20&rdquo; as 21.' : 'Measured from near your location only.'}
           </div>
         </div>
 
