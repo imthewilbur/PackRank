@@ -770,14 +770,15 @@
   </dialog>
   <script>
     /* Buy buttons. Keep BUY_BUTTONS_ON false until Stripe is live and the Make scenario
-       "Public - Site Checkout" is switched on. Add ?buy=preview to the address to see them
+       "Public - Site Checkout" is switched on. Add ?buy=test for a private live test that really checks out. Add ?buy=preview to see them
        without sending anything. */
     (function(){
       var BUY_BUTTONS_ON = false;
       var CHECKOUT_URL = 'https://hook.us2.make.com/ww9wr29ys6k46g5dbpyi4wj8d68d48ps';
       var preview = /[?&]buy=preview\b/.test(location.search);
+      var testBuy = /[?&]buy=test\b/.test(location.search);
       var sec = document.getElementById('pricing');
-      if (!BUY_BUTTONS_ON && !preview) return;
+      if (!BUY_BUTTONS_ON && !preview && !testBuy) return;
       sec.classList.add('buy-on');
       var dlg = document.getElementById('buyDialog');
       var form = document.getElementById('buyForm');
@@ -810,7 +811,7 @@
         var fd = new FormData(form);
         var name = (fd.get('business_name')||'').trim(), email = (fd.get('client_email')||'').trim(), addr = (fd.get('address')||'').trim();
         if (!name || !addr || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { showMsg('Please fill in your business name, email and address.', 'error'); return; }
-        if (!BUY_BUTTONS_ON) { showMsg('Preview only: checkout is not switched on yet, so nothing was sent.', 'success'); return; }
+        if (!BUY_BUTTONS_ON && !testBuy) { showMsg('Preview only: checkout is not switched on yet, so nothing was sent.', 'success'); return; }
         var params = new URLSearchParams({
           plan: current.plan, billing: current.billing, business_name: name, client_email: email,
           address: addr, has_gbp: fd.get('has_gbp') || 'yes', hp: fd.get('hp') || ''
