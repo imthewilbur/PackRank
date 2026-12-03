@@ -100,7 +100,14 @@
     e.preventDefault();
     msg.className = 'msg';
 
+    const dashKey = localStorage.getItem('pr_dashboard_key') || '';
+    if (!dashKey) {
+      showMsg("Sign in on the dashboard first (packrank.net/dashboard.html), then come back to this page.", "error");
+      return;
+    }
+
     const payload = {
+      key: dashKey,
       business_name: document.getElementById('business_name').value.trim(),
       address: document.getElementById('address').value.trim(),
       client_email: document.getElementById('client_email').value.trim(),
@@ -121,10 +128,11 @@
     btn.disabled = true; btn.textContent = "Sending...";
 
     try {
-      await fetch(WEBHOOK_URL, {
+      const res = await fetch(WEBHOOK_URL, {
         method: 'POST',
         body: new URLSearchParams(payload)
       });
+      if (!res.ok) throw new Error('Request failed: ' + res.status);
       showMsg("Client onboarded — setup email sent to " + payload.client_email + ".", "success");
       form.reset();
     } catch (err) {

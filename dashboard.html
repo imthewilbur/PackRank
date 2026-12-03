@@ -494,7 +494,7 @@
     try {
       const res = await fetch('https://hook.us2.make.com/20sj7snbps3dl9b16qn6aimwqr1vejdw', {
         method: 'POST',
-        body: new URLSearchParams({ client_record_key: recordKey, business_name: businessName })
+        body: new URLSearchParams({ key: KEY, client_record_key: recordKey, business_name: businessName })
       });
       const result = await res.json();
       if (result.count === 0 || result.count === '0') {
@@ -512,7 +512,7 @@
     try {
       await fetch('https://hook.us2.make.com/xbh3t5yybf3cunlgvndmq2pdvhewh1xf', {
         method: 'POST',
-        body: new URLSearchParams({ client_record_key: recordKey })
+        body: new URLSearchParams({ key: KEY, client_record_key: recordKey })
       });
       showToast('Manager access request sent to ' + businessName + '.');
     } catch (err) {
@@ -526,7 +526,7 @@
     try {
       const res = await fetch('https://hook.us2.make.com/cp7ukl4mgqsyk1w2uoik4864zv1ak4iy', {
         method: 'POST',
-        body: new URLSearchParams({ client_record_key: recordKey })
+        body: new URLSearchParams({ key: KEY, client_record_key: recordKey })
       });
       const result = await res.json();
       if (result.ok === false && result.error === 'no_gbp_location') {
@@ -803,7 +803,7 @@
     try {
       const res = await fetch(ROI_REPORT_URL, {
         method: 'POST',
-        body: new URLSearchParams({ client_record_key: recordKey })
+        body: new URLSearchParams({ key: KEY, client_record_key: recordKey })
       });
       const data = await res.json();
       renderRoiReport(recordKey, data.rank_snapshots || [], data.citation_snapshots || [], data.performance_snapshots || []);
