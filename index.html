@@ -816,11 +816,11 @@
     </div>
   </dialog>
   <script>
-    /* Buy buttons. Keep BUY_BUTTONS_ON false until Stripe is live and the Make scenario
-       "Public - Site Checkout" is switched on. Add ?buy=test for a private live test that really checks out. Add ?buy=preview to see them
+    /* Buy buttons. They switch on by themselves at the Dec 7 2026 soft launch (midnight Central).
+       Before then, add ?buy=test for a private live test that really checks out, or ?buy=preview to see them
        without sending anything. */
     (function(){
-      var BUY_BUTTONS_ON = false;
+      var BUY_BUTTONS_ON = Date.now() >= Date.parse('2026-12-07T06:00:00Z');
       var CHECKOUT_URL = 'https://hook.us2.make.com/ww9wr29ys6k46g5dbpyi4wj8d68d48ps';
       var preview = /[?&]buy=preview\b/.test(location.search);
       var testBuy = /[?&]buy=test\b/.test(location.search);
