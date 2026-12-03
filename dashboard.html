@@ -1100,11 +1100,10 @@
         <label>Tier &amp; billing</label>
         <select id="tier-${r.key}" style="width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:3px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;background:#FCFBF8;color:var(--ink);">
           <optgroup label="Founding-client pricing">
-            <option value="growth_monthly_f" selected>Growth \u2014 $499/mo + $749 setup</option>
+            <option value="growth_monthly_f" selected>Growth \u2014 $499/mo + $499 setup (50% off)</option>
             <option value="growth_annual_f">Growth \u2014 $4,990/yr (setup waived)</option>
-            <option value="dominate_monthly_f">Dominate \u2014 $1,299/mo + $749 setup</option>
+            <option value="dominate_monthly_f">Dominate \u2014 $1,299/mo + $499 setup (50% off)</option>
             <option value="dominate_annual_f">Dominate \u2014 $12,990/yr (setup waived)</option>
-            <option value="foundation_f">Foundation only \u2014 $749 one-time</option>
           </optgroup>
           <optgroup label="Standard pricing">
             <option value="growth_monthly">Growth \u2014 $699/mo + $999 setup</option>
@@ -1414,14 +1413,14 @@
   }
 
   // Stripe LIVE prices (hello@packrank.net account, set Dec 2 2026)
-  const SETUP_FOUNDING = 'price_1UiQgO0gHTHL2HNK79lrPZC7'; // $749
+  const SETUP_FOUNDING = 'price_1UiRfi0gHTHL2HNKNnAPhsFl'; // $499, 50% off, founding clients on monthly plans only
   const SETUP_STANDARD = 'price_1UiQi70gHTHL2HNKGTbabN9e'; // $999
   const TIER_MAP = {
     growth_monthly_f:   { price_id: 'price_1UiQo10gHTHL2HNKKwBUxJB0', setup: SETUP_FOUNDING, mode: 'subscription', label: 'Growth Monthly ($499/mo, founding)' },
     growth_annual_f:    { price_id: 'price_1UiQo10gHTHL2HNKbfugGBIy', setup: '',             mode: 'subscription', label: 'Growth Annual ($4,990/yr, founding)' },
     dominate_monthly_f: { price_id: 'price_1UiQsM0gHTHL2HNKYpS1FLwn', setup: SETUP_FOUNDING, mode: 'subscription', label: 'Dominate Monthly ($1,299/mo, founding)' },
     dominate_annual_f:  { price_id: 'price_1UiQsM0gHTHL2HNKfTc1bupa', setup: '',             mode: 'subscription', label: 'Dominate Annual ($12,990/yr, founding)' },
-    foundation_f:       { price_id: SETUP_FOUNDING,                   setup: '',             mode: 'payment',      label: 'Foundation ($749 one-time, founding)' },
+    foundation_f:       { price_id: SETUP_STANDARD,                   setup: '',             mode: 'payment',      label: 'Foundation ($999 one-time)' },
     growth_monthly:     { price_id: 'price_1UiQo10gHTHL2HNKlicKZ8J8', setup: SETUP_STANDARD, mode: 'subscription', label: 'Growth Monthly ($699/mo)' },
     growth_annual:      { price_id: 'price_1UiQo10gHTHL2HNKGQFnRpaU', setup: '',             mode: 'subscription', label: 'Growth Annual ($6,990/yr)' },
     dominate_monthly:   { price_id: 'price_1UiQsM0gHTHL2HNKMX6xxDlx', setup: SETUP_STANDARD, mode: 'subscription', label: 'Dominate Monthly ($1,799/mo)' },
