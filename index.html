@@ -360,41 +360,64 @@
 
   /* ---------- PRICING ---------- */
   .pricing-section{background:var(--paper-2);}
-  .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch;margin-top:8px;}
   .price-card{
-    background:var(--paper);border:1.5px solid var(--line);border-radius:6px;
-    padding:28px 24px;position:relative;
+    background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:32px 28px 28px;position:relative;display:flex;flex-direction:column;
+    box-shadow:0 1px 2px rgba(21,23,28,0.04),0 12px 32px -20px rgba(21,23,28,0.25);
+    transition:transform 0.2s ease,box-shadow 0.2s ease;
   }
-  .price-card.popular{border-color:var(--pin);border-width:2px;}
+  .price-card:hover{transform:translateY(-3px);box-shadow:0 1px 2px rgba(21,23,28,0.05),0 20px 40px -20px rgba(21,23,28,0.32);}
+  .price-card.popular{
+    border:2px solid var(--pin);
+    background:linear-gradient(180deg,rgba(232,84,42,0.06) 0%,var(--paper) 140px);
+    box-shadow:0 2px 4px rgba(232,84,42,0.08),0 24px 48px -22px rgba(232,84,42,0.45);
+  }
   .price-badge{
-    position:absolute;top:-12px;right:20px;
+    position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;
     background:var(--pin);color:var(--paper);
     font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;
-    letter-spacing:0.05em;padding:5px 12px;border-radius:12px;text-transform:uppercase;
+    letter-spacing:0.08em;padding:6px 14px;border-radius:999px;text-transform:uppercase;
+    box-shadow:0 4px 12px -4px rgba(232,84,42,0.6);
   }
-  .price-name{font-family:'Bebas Neue',sans-serif;font-size:24px;margin-bottom:2px;}
-  .price-amt{font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--pin);}
-  .price-freq{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);margin-bottom:4px;}
-  .price-annual{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--found);font-weight:600;margin-bottom:16px;}
-  .price-card ul{list-style:none;margin:0 0 16px;padding:0;}
+  .price-name{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:0.04em;margin-bottom:6px;}
+  .price-amt{font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:1;color:var(--pin);display:flex;align-items:baseline;}
+  .price-freq{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.06em;color:var(--ink-soft);margin:6px 0 18px;}
+  .price-annual{
+    font-family:'IBM Plex Sans',sans-serif;font-size:13px;line-height:1.45;color:#1F6B42;font-weight:500;
+    background:rgba(47,143,91,0.10);border:1px solid rgba(47,143,91,0.22);border-radius:8px;
+    padding:10px 12px;margin-bottom:10px;
+  }
+  .price-annual strong{font-weight:700;}
+  .price-annual .pa-note{display:block;font-size:12px;font-weight:400;opacity:0.9;margin-top:2px;}
+  .price-setup{font-size:12px;color:var(--ink-soft);margin:0 0 4px;line-height:1.45;}
+  .price-card ul{list-style:none;margin:20px 0 0;padding:20px 0 0;border-top:1px solid var(--line);}
   .price-card ul li{
-    font-size:13.5px;color:var(--ink);padding:6px 0 6px 20px;position:relative;line-height:1.4;
+    font-size:14px;color:var(--ink);padding:7px 0 7px 30px;position:relative;line-height:1.45;
   }
   .price-card ul li::before{
-    content:"+";position:absolute;left:0;color:var(--pin);font-weight:700;
+    content:"\2713";position:absolute;left:0;top:8px;width:19px;height:19px;border-radius:50%;
+    background:rgba(232,84,42,0.12);color:var(--pin);font-size:11px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
   }
+  .price-card.popular ul li::before{background:var(--pin);color:var(--paper);}
   .price-best{
-    font-size:12px;color:var(--ink-soft);font-style:italic;
-    border-top:1px solid var(--line);padding-top:12px;margin-top:14px;
+    font-size:13px;line-height:1.5;color:var(--ink-soft);
+    margin-top:auto;padding-top:22px;
+  }
+  .price-best b{
+    display:block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;
+    letter-spacing:0.08em;text-transform:uppercase;color:var(--ink);margin-bottom:4px;
   }
   .pricing-note{
-    text-align:center;font-family:'IBM Plex Mono',monospace;font-size:13px;
-    color:var(--ink-soft);margin-top:32px;
+    max-width:760px;margin:40px auto 0;text-align:center;
+    font-size:14.5px;line-height:1.6;color:var(--ink-soft);
+    background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 24px;
   }
-  .pricing-note a{color:var(--pin);text-decoration:underline;}
+  .pricing-note a{color:var(--pin);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
   .founding-banner{
     display:none;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-    background:var(--ink);color:var(--paper);border-radius:6px;padding:16px 22px;margin-bottom:28px;
+    background:var(--ink);color:var(--paper);border-radius:12px;padding:18px 24px;margin-bottom:36px;
   }
   .founding-on .founding-banner{display:flex;}
   .founding-banner .fb-title{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:0.02em;}
@@ -403,7 +426,7 @@
     font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:0.04em;
     background:var(--pin);color:var(--paper);padding:7px 14px;border-radius:14px;text-transform:uppercase;white-space:nowrap;
   }
-  .price-was{display:none;font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--ink-soft);text-decoration:line-through;margin-right:8px;}
+  .price-was{display:none;font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--ink-soft);opacity:0.7;text-decoration:line-through;text-decoration-thickness:2px;margin-right:10px;}
   .founding-on .price-was{display:inline;}
   .price-amt .p-founding{display:none;}
   .founding-on .price-amt .p-founding{display:inline;}
@@ -411,7 +434,6 @@
   .price-annual .p-founding{display:none;}
   .founding-on .price-annual .p-founding{display:inline;}
   .founding-on .price-annual .p-std{display:none;}
-  .price-setup{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);margin:-10px 0 16px;}
 
   /* ---------- WHY THIS WORKS ---------- */
   .proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
@@ -468,21 +490,21 @@
     .nav-links{display:none;}
     .stats-grid{grid-template-columns:repeat(2,1fr);}
     .process{grid-template-columns:1fr;gap:32px;}
-    .pricing-grid{grid-template-columns:1fr;}
+    .pricing-grid{grid-template-columns:1fr;gap:28px;}
     .proof-grid{grid-template-columns:1fr;gap:24px;}
   }
 
   /* ---------- BUY BUTTONS (hidden until BUY_BUTTONS_ON) ---------- */
-  .price-buy{display:none;flex-direction:column;gap:8px;margin-top:18px;}
+  .price-buy{display:none;flex-direction:column;gap:10px;margin-top:20px;}
   .buy-on .price-buy{display:flex;}
   .buy-btn{
     width:100%;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13.5px;
     background:var(--pin);color:var(--paper);border:1.5px solid var(--pin);
-    padding:13px 14px;border-radius:3px;cursor:pointer;transition:background 0.15s ease;
+    padding:14px 16px;border-radius:8px;cursor:pointer;transition:background 0.15s ease,transform 0.15s ease,box-shadow 0.15s ease;
   }
-  .buy-btn:hover{background:var(--pin-dark);border-color:var(--pin-dark);}
+  .buy-btn:hover{background:var(--pin-dark);border-color:var(--pin-dark);transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(232,84,42,0.7);}
   .buy-btn.alt{background:transparent;color:var(--pin);}
-  .buy-btn.alt:hover{background:rgba(232,84,42,0.08);}
+  .buy-btn.alt:hover{background:rgba(232,84,42,0.08);box-shadow:none;}
   .buy-dialog{
     border:none;border-radius:6px;padding:0;width:min(460px,calc(100vw - 32px));
     background:var(--paper);color:var(--ink);box-shadow:0 24px 60px -24px rgba(21,23,28,0.5);
@@ -671,7 +693,7 @@
         <div class="price-name">Foundation</div>
         <div class="price-amt"><span class="price-was">$999</span><span class="p-std">$999</span><span class="p-founding">$749</span></div>
         <div class="price-freq">ONE-TIME SETUP</div>
-        <div class="price-annual">&nbsp;</div>
+        <div class="price-annual">Free when you prepay a year<span class="pa-note">Waived on annual Growth or Dominate</span></div>
         <ul>
           <li>Full profile audit</li>
           <li>Category correction</li>
@@ -681,7 +703,7 @@
           <li>Citation cleanup</li>
           <li>Your brand kit (logo, colors, style) for post graphics</li>
         </ul>
-        <div class="price-best">Best for: getting the fundamentals right, fast. Also the first step for every monthly plan.</div>
+        <div class="price-best"><b>Best for</b>Getting the fundamentals right, fast. Also the first step for every monthly plan.</div>
         <div class="price-buy">
           <button type="button" class="buy-btn" data-plan="foundation" data-billing="once">Get started</button>
         </div>
@@ -691,8 +713,8 @@
         <div class="price-name">Growth</div>
         <div class="price-amt"><span class="price-was">$699</span><span class="p-std">$699</span><span class="p-founding">$499</span></div>
         <div class="price-freq">PER MONTH</div>
-        <div class="price-annual"><span class="p-std">Or $6,990/yr — save $1,398</span><span class="p-founding">Or $4,990/yr — save $998</span><br>Annual plans: setup fee waived</div>
-        <div class="price-setup">+ one-time Foundation setup on monthly billing</div>
+        <div class="price-annual"><strong><span class="p-std">Or $6,990/yr — save $1,398</span><span class="p-founding">Or $4,990/yr — save $998</span></strong><span class="pa-note">Setup fee waived on annual</span></div>
+        <div class="price-setup">Monthly billing adds the one-time Foundation setup.</div>
         <ul>
           <li>2 post options every week, each with a custom branded graphic &mdash; you approve before anything goes live</li>
           <li>Review responses written in your voice</li>
@@ -702,7 +724,7 @@
           <li>Monthly listing check across 8 directories, with a fix-list</li>
           <li>Alerts when Google or the public edits your profile</li>
         </ul>
-        <div class="price-best">Best for: ongoing visibility &amp; steady lead flow.</div>
+        <div class="price-best"><b>Best for</b>Ongoing visibility &amp; steady lead flow.</div>
         <div class="price-buy">
           <button type="button" class="buy-btn" data-plan="growth" data-billing="monthly">Start monthly</button>
           <button type="button" class="buy-btn alt" data-plan="growth" data-billing="annual">Pay yearly, setup waived</button>
@@ -712,8 +734,8 @@
         <div class="price-name">Dominate</div>
         <div class="price-amt"><span class="price-was">$1,799</span><span class="p-std">$1,799</span><span class="p-founding">$1,299</span></div>
         <div class="price-freq">PER MONTH, STARTING</div>
-        <div class="price-annual"><span class="p-std">Or $17,990/yr — save $3,598</span><span class="p-founding">Or $12,990/yr — save $2,598</span><br>Annual plans: setup fee waived</div>
-        <div class="price-setup">+ one-time Foundation setup on monthly billing</div>
+        <div class="price-annual"><strong><span class="p-std">Or $17,990/yr — save $3,598</span><span class="p-founding">Or $12,990/yr — save $2,598</span></strong><span class="pa-note">Setup fee waived on annual</span></div>
+        <div class="price-setup">Monthly billing adds the one-time Foundation setup.</div>
         <ul>
           <li>Everything in Growth</li>
           <li>Multiple locations, one plan</li>
@@ -721,7 +743,7 @@
           <li>Website + on-page SEO sync</li>
           <li>Dedicated strategy call</li>
         </ul>
-        <div class="price-best">Best for: multi-location or competitive markets. Additional locations quoted per site.</div>
+        <div class="price-best"><b>Best for</b>Multi-location or competitive markets. Additional locations quoted per site.</div>
         <div class="price-buy">
           <button type="button" class="buy-btn" data-plan="dominate" data-billing="monthly">Start monthly</button>
           <button type="button" class="buy-btn alt" data-plan="dominate" data-billing="annual">Pay yearly, setup waived</button>
