@@ -761,17 +761,34 @@
     <div class="pricing-note">Every client starts with the one-time Foundation setup (waived when you prepay a year of Growth or Dominate). Monthly plans then run month-to-month &mdash; no long-term contract. Not sure which fits? <a href="#audit">Run your free audit first</a> &mdash; we'll recommend a tier based on what we find.</div>
   </div>
   <script>
-    /* Founding Client offer: set FOUNDING_LEFT to the number of founding spots still open.
-       Set it to 0 to end the offer — the banner hides and standard prices show. */
+    /* Founding Client offer. The spots left come live from Make ("Public - Founding Spots Left"),
+       which counts paid founding clients. FOUNDING_LEFT is only the fallback if that call fails.
+       Set FOUNDING_OFF = true to end the offer by hand. Make's "Public - Site Checkout" counts the same way. */
     (function(){
+      var FOUNDING_OFF = false;
       var FOUNDING_TOTAL = 10;
       var FOUNDING_LEFT = 10;
+      var SPOTS_URL = 'https://hook.us2.make.com/grf5cig2g9fe9lrpuljf54g6gubp4ujv';
       var sec = document.getElementById('pricing');
-      if (FOUNDING_LEFT > 0) {
-        sec.classList.add('founding-on');
-        document.getElementById('founding-left').textContent = FOUNDING_LEFT;
-        document.getElementById('founding-total').textContent = FOUNDING_TOTAL;
+      function show(left, total){
+        if (!FOUNDING_OFF && left > 0) {
+          sec.classList.add('founding-on');
+          document.getElementById('founding-left').textContent = left;
+          document.getElementById('founding-total').textContent = total;
+        } else {
+          sec.classList.remove('founding-on');
+        }
       }
+      show(FOUNDING_LEFT, FOUNDING_TOTAL);
+      if (FOUNDING_OFF) return;
+      fetch(SPOTS_URL, {cache: 'no-store'})
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(d){
+          if (!d) return;
+          var left = parseInt(d.left, 10), total = parseInt(d.total, 10);
+          if (!isNaN(left) && !isNaN(total)) show(left, total);
+        })
+        .catch(function(){});
     })();
   </script>
   <dialog class="buy-dialog" id="buyDialog">
