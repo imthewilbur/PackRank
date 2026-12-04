@@ -141,7 +141,7 @@
     font-size:12.5px;color:#8B8F9C;
   }
 
-  /* ---------- MAP PACK MOCK (signature element) ---------- */
+  /* ---------- SEARCH RESULT MOCK (signature element) ---------- */
   .mappack-wrap{
     margin-top:60px;
     border:1px solid var(--line-dark);
@@ -154,52 +154,58 @@
     font-size:11.5px;letter-spacing:0.08em;text-transform:uppercase;
     color:#8B8F9C;padding:20px 24px 14px;
   }
-  .mappack-mock{
-    background:#1A1D24;
-    margin:0 20px 20px;
-    border-radius:6px;
-    border:1px solid #2C2F38;
-    overflow:hidden;
+  .serp{
+    margin:0 20px 20px;background:#fff;border-radius:10px;overflow:hidden;
+    font-family:Arial,Helvetica,sans-serif;color:#202124;text-align:left;
+    box-shadow:0 10px 30px rgba(0,0,0,0.35);
   }
-  .mappack-search{
-    display:flex;align-items:center;gap:9px;
-    padding:13px 16px;
-    border-bottom:1px solid #2C2F38;
-    background:#20232B;
+  .serp-top{padding:16px 18px 0;border-bottom:1px solid #ebebeb;}
+  .serp-bar{
+    display:flex;align-items:center;gap:12px;max-width:620px;
+    border:1px solid #dfe1e5;border-radius:24px;padding:10px 16px;
+    box-shadow:0 1px 6px rgba(32,33,36,.18);
   }
-  .mappack-dot{width:8px;height:8px;border-radius:50%;background:#3B3F4A;}
-  .mappack-dot.active{background:var(--pin);}
-  .mappack-searchtext{
-    font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#9498A3;
-    margin-left:4px;
+  .serp-bar svg{flex:0 0 auto;}
+  .serp-q{flex:1;font-size:15px;color:#202124;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .serp-q::after{content:"";display:inline-block;width:1px;height:17px;background:#202124;margin-left:2px;vertical-align:-3px;animation:caret 1s steps(1) infinite;}
+  @keyframes caret{50%{opacity:0;}}
+  .serp-tabs{display:flex;gap:22px;font-size:13.5px;color:#5f6368;margin-top:12px;overflow:hidden;}
+  .serp-tabs span{padding:8px 0 10px;white-space:nowrap;}
+  .serp-tabs span.on{color:#1a0dab;border-bottom:3px solid #1a0dab;}
+  .serp-body{padding:14px 18px 6px;max-width:660px;}
+  .serp-h{font-size:20px;color:#202124;margin:2px 0 12px;}
+  .serp-map{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #e3e3e3;}
+  .serp-item{
+    display:flex;gap:12px;align-items:flex-start;
+    padding:13px 0;border-bottom:1px solid #ebebeb;
   }
-  .mappack-row{
-    display:flex;align-items:center;gap:14px;
-    padding:15px 18px;
-    border-bottom:1px solid #23262E;
-    position:relative;
+  .serp-info{flex:1;min-width:0;}
+  .serp-name{font-size:16px;color:#1a0dab;margin-bottom:3px;}
+  .serp-line{font-size:13px;color:#4d5156;line-height:1.5;}
+  .serp-rate{color:#70757a;}
+  .serp-rate b{color:#202124;font-weight:normal;}
+  .serp-stars{color:#fbbc04;letter-spacing:1px;}
+  .serp-open{color:#188038;}
+  .serp-acts{display:flex;gap:14px;flex:0 0 auto;}
+  .serp-act{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;color:#1a0dab;}
+  .serp-act i{width:36px;height:36px;border-radius:50%;border:1px solid #dadce0;display:flex;align-items:center;justify-content:center;}
+  .serp-more{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    margin:12px 0 14px;padding:10px;border-radius:20px;background:#f1f3f4;
+    font-size:14px;color:#202124;
   }
-  .mappack-row:last-child{border-bottom:none;}
-  .mp-pin{
+  .serp-you{
+    position:relative;display:flex;align-items:center;gap:12px;
+    margin:0 20px 22px;padding:14px 18px;border:1.5px dashed #4A4E59;border-radius:8px;
+  }
+  .serp-you .mp-pin{
     flex:0 0 auto;width:26px;height:26px;border-radius:50%;
-    background:var(--pin);color:var(--paper);
-    font-family:'Bebas Neue',sans-serif;font-size:14px;
     display:flex;align-items:center;justify-content:center;
+    background:transparent;border:1.5px dashed #4A4E59;color:#8B8F9C;
+    font-family:'Bebas Neue',sans-serif;font-size:14px;
   }
-  .mp-info{flex:1;min-width:0;}
-  .mp-name{
-    font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:14.5px;
-    color:var(--paper);margin-bottom:3px;
-  }
-  .mp-meta{
-    font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8B8F9C;
-  }
-  .mappack-row.you{background:rgba(232,84,42,0.05);}
-  .mp-pin.ghost{
-    background:transparent;border:1.5px dashed #4A4E59;color:#4A4E59;
-    font-size:13px;
-  }
-  .ghost-text{color:#5A5E6B;}
+  .serp-you .mp-name{font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:14.5px;color:#8B8F9C;margin-bottom:3px;}
+  .serp-you .mp-meta{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#6B6F7B;padding-right:120px;}
   .mp-stamp{
     position:absolute;right:18px;top:50%;
     transform:translateY(-50%) rotate(-6deg);
@@ -214,12 +220,15 @@
     65%{opacity:1;}
     100%{opacity:1;transform:translateY(-50%) rotate(-6deg) scale(1);}
   }
-  @media (max-width:520px){
-    .mp-stamp{
-      position:static;transform:rotate(-3deg);
-      display:inline-block;margin-top:8px;
-    }
-    .mappack-row.you{flex-wrap:wrap;}
+  @media (max-width:560px){
+    .serp{margin:0 12px 16px;}
+    .serp-you{margin:0 12px 16px;flex-wrap:wrap;}
+    .serp-tabs span:nth-child(n+5){display:none;}
+    .serp-acts .serp-act:first-child{display:none;}
+    .serp-you .mp-meta{padding-right:0;}
+    .serp-you .mp-info{flex:1 1 calc(100% - 40px);min-width:0;}
+    .serp-map text{display:none;}
+    .mp-stamp{position:static;transform:rotate(-3deg);display:inline-block;margin:2px 0 0 38px;animation:none;}
   }
 
   /* ---------- WHAT WE CHECK ---------- */
@@ -558,33 +567,80 @@
 
     <div class="mappack-wrap">
       <div class="mappack-label">What shows up when someone searches "[what you do] near me"</div>
-      <div class="mappack-mock">
-        <div class="mappack-search">
-          <span class="mappack-dot active"></span><span class="mappack-dot"></span><span class="mappack-dot"></span>
-          <span class="mappack-searchtext">"garage floor coating near me"</span>
-        </div>
-        <div class="mappack-row">
-          <div class="mp-pin">1</div>
-          <div class="mp-info">
-            <div class="mp-name">Competitor A</div>
-            <div class="mp-meta">★★★★★ 4.8 (212) · 1.2 mi</div>
+      <div class="serp" aria-hidden="true">
+        <div class="serp-top">
+          <div class="serp-bar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9aa0a6" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+            <span class="serp-q">garage floor coating near me</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#70757a"><path d="M19 6.4L17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#4285f4"><path d="M12 15a3 3 0 003-3V6a3 3 0 00-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.9V21h2v-2.1a7 7 0 006-6.9h-2z"/></svg>
           </div>
+          <div class="serp-tabs"><span class="on">All</span><span>Maps</span><span>Images</span><span>Videos</span><span>Shopping</span><span>More</span></div>
         </div>
-        <div class="mappack-row">
-          <div class="mp-pin">2</div>
-          <div class="mp-info">
-            <div class="mp-name">Competitor B</div>
-            <div class="mp-meta">★★★★☆ 4.4 (86) · 2.0 mi</div>
+        <div class="serp-body">
+          <div class="serp-h">Places</div>
+          <svg class="serp-map" viewBox="0 0 620 190" role="img" aria-label="Map showing three nearby competitors">
+            <rect width="620" height="190" fill="#f1efe9"/>
+            <path d="M0 150 Q120 140 200 160 T420 150 T620 135 V190 H0z" fill="#c8e6c9"/>
+            <rect x="452" y="18" width="120" height="70" rx="8" fill="#c8e6c9"/>
+            <path d="M60 0 L90 190" stroke="#fff" stroke-width="9"/>
+            <path d="M0 62 H620" stroke="#fde293" stroke-width="10"/>
+            <path d="M0 62 H620" stroke="#f9c74f" stroke-width="1" opacity=".5"/>
+            <path d="M260 0 Q250 90 300 190" stroke="#fff" stroke-width="8" fill="none"/>
+            <path d="M0 118 H620" stroke="#fff" stroke-width="7"/>
+            <path d="M420 0 L400 190" stroke="#fff" stroke-width="6"/>
+            <path d="M150 0 V190 M340 0 V190 M520 0 V190 M0 25 H620 M0 92 H620 M0 165 H620" stroke="#fff" stroke-width="3"/>
+            <rect x="300" y="128" width="34" height="22" rx="3" fill="#a8c7fa" opacity=".55"/>
+            <g transform="translate(130,110)"><path d="M0 0c-7-9-11-14-11-20a11 11 0 0122 0c0 6-4 11-11 20z" fill="#ea4335" stroke="#b31412" stroke-width="1"/><circle cy="-20" r="4" fill="#b31412"/><text x="14" y="-16" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#202124" stroke="#fff" stroke-width="3" paint-order="stroke">Competitor A</text></g>
+            <g transform="translate(330,58)"><path d="M0 0c-7-9-11-14-11-20a11 11 0 0122 0c0 6-4 11-11 20z" fill="#ea4335" stroke="#b31412" stroke-width="1"/><circle cy="-20" r="4" fill="#b31412"/><text x="14" y="-16" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#202124" stroke="#fff" stroke-width="3" paint-order="stroke">Competitor B</text></g>
+            <g transform="translate(470,140)"><path d="M0 0c-7-9-11-14-11-20a11 11 0 0122 0c0 6-4 11-11 20z" fill="#ea4335" stroke="#b31412" stroke-width="1"/><circle cy="-20" r="4" fill="#b31412"/><text x="14" y="-16" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#202124" stroke="#fff" stroke-width="3" paint-order="stroke">Competitor C</text></g>
+          </svg>
+          <div class="serp-item">
+            <div class="serp-info">
+              <div class="serp-name">Competitor A</div>
+              <div class="serp-line serp-rate"><b>4.8</b> <span class="serp-stars">★★★★★</span> (212) &middot; Flooring contractor</div>
+              <div class="serp-line">1.2 mi &middot; Main St</div>
+              <div class="serp-line"><span class="serp-open">Open</span> &middot; Closes 5 PM</div>
+            </div>
+            <div class="serp-acts">
+              <div class="serp-act"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="#1a0dab"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 6h-2.9a15.6 15.6 0 00-1.4-3.6A8 8 0 0118.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 010-4h3.4a16.5 16.5 0 000 4H4.3zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 015.1 16zM8 8H5.1a8 8 0 014.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 010-4h4.6a14.7 14.7 0 010 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 01-4.3 3.6zm1.8-5.6a16.5 16.5 0 000-4h3.4a8.2 8.2 0 010 4h-3.4z"/></svg></i>Website</div>
+              <div class="serp-act"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="#1a0dab"><path d="M21.7 11.3l-9-9a1 1 0 00-1.4 0l-9 9a1 1 0 000 1.4l9 9a1 1 0 001.4 0l9-9a1 1 0 000-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 011-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg></i>Directions</div>
+            </div>
           </div>
-        </div>
-        <div class="mappack-row you">
-          <div class="mp-pin ghost">?</div>
-          <div class="mp-info">
-            <div class="mp-name ghost-text">Your Business</div>
-            <div class="mp-meta ghost-text">Not appearing in these results</div>
+          <div class="serp-item">
+            <div class="serp-info">
+              <div class="serp-name">Competitor B</div>
+              <div class="serp-line serp-rate"><b>4.6</b> <span class="serp-stars">★★★★★</span> (86) &middot; Concrete contractor</div>
+              <div class="serp-line">2.0 mi &middot; Oak Ave</div>
+              <div class="serp-line"><span class="serp-open">Open</span> &middot; Closes 6 PM</div>
+            </div>
+            <div class="serp-acts">
+              <div class="serp-act"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="#1a0dab"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 6h-2.9a15.6 15.6 0 00-1.4-3.6A8 8 0 0118.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 010-4h3.4a16.5 16.5 0 000 4H4.3zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 015.1 16zM8 8H5.1a8 8 0 014.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 010-4h4.6a14.7 14.7 0 010 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 01-4.3 3.6zm1.8-5.6a16.5 16.5 0 000-4h3.4a8.2 8.2 0 010 4h-3.4z"/></svg></i>Website</div>
+              <div class="serp-act"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="#1a0dab"><path d="M21.7 11.3l-9-9a1 1 0 00-1.4 0l-9 9a1 1 0 000 1.4l9 9a1 1 0 001.4 0l9-9a1 1 0 000-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 011-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg></i>Directions</div>
+            </div>
           </div>
-          <div class="mp-stamp">NOT SHOWING</div>
+          <div class="serp-item">
+            <div class="serp-info">
+              <div class="serp-name">Competitor C</div>
+              <div class="serp-line serp-rate"><b>4.4</b> <span class="serp-stars">★★★★☆</span> (41) &middot; Garage floor coating</div>
+              <div class="serp-line">3.1 mi &middot; Industrial Rd</div>
+              <div class="serp-line"><span class="serp-open">Open</span> &middot; Closes 5 PM</div>
+            </div>
+            <div class="serp-acts">
+              <div class="serp-act"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="#1a0dab"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 6h-2.9a15.6 15.6 0 00-1.4-3.6A8 8 0 0118.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 010-4h3.4a16.5 16.5 0 000 4H4.3zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 015.1 16zM8 8H5.1a8 8 0 014.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 010-4h4.6a14.7 14.7 0 010 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 01-4.3 3.6zm1.8-5.6a16.5 16.5 0 000-4h3.4a8.2 8.2 0 010 4h-3.4z"/></svg></i>Website</div>
+              <div class="serp-act"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="#1a0dab"><path d="M21.7 11.3l-9-9a1 1 0 00-1.4 0l-9 9a1 1 0 000 1.4l9 9a1 1 0 001.4 0l9-9a1 1 0 000-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 011-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg></i>Directions</div>
+            </div>
+          </div>
+          <div class="serp-more">More places <svg width="16" height="16" viewBox="0 0 24 24" fill="#202124"><path d="M12 4l-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg></div>
         </div>
+      </div>
+      <div class="serp-you">
+        <div class="mp-pin">?</div>
+        <div class="mp-info">
+          <div class="mp-name">Your Business</div>
+          <div class="mp-meta">Not appearing in these results</div>
+        </div>
+        <div class="mp-stamp">NOT SHOWING</div>
       </div>
     </div>
   </div>
