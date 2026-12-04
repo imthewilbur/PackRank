@@ -150,10 +150,12 @@
     overflow:hidden;
   }
   .mappack-label{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:11.5px;letter-spacing:0.08em;text-transform:uppercase;
-    color:#8B8F9C;padding:20px 24px 14px;
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(24px,3.4vw,36px);line-height:1.08;letter-spacing:0.03em;text-transform:uppercase;
+    color:var(--paper);padding:26px 24px 20px;
+    border-left:5px solid var(--pin);
   }
+  .mappack-label em{font-style:normal;color:var(--pin);}
   .serp{
     margin:0 20px 20px;background:#fff;border-radius:10px;overflow:hidden;
     font-family:Arial,Helvetica,sans-serif;color:#202124;text-align:left;
@@ -566,7 +568,7 @@
     </div>
 
     <div class="mappack-wrap">
-      <div class="mappack-label">What shows up when someone searches "[what you do] near me"</div>
+      <div class="mappack-label">What shows up when someone searches <em>&ldquo;[what you do] near me&rdquo;</em></div>
       <div class="serp" aria-hidden="true">
         <div class="serp-top">
           <div class="serp-bar">
