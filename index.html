@@ -750,7 +750,7 @@
     <div class="founding-banner">
       <div>
         <div class="fb-title">Founding Client pricing</div>
-        <div class="fb-sub">Our first 10 clients get roughly 28% off Growth or Dominate, locked in for as long as you stay, plus 50% off the Foundation setup on monthly billing.</div>
+        <div class="fb-sub">Our first 10 clients get roughly 28% off Growth or Dominate, locked in for as long as you stay, plus 50% off the Foundation on monthly billing.</div>
       </div>
       <div class="fb-spots"><span id="founding-left">10</span> of <span id="founding-total">10</span> spots left</div>
     </div>
@@ -758,8 +758,8 @@
       <div class="price-card">
         <div class="price-name">Foundation</div>
         <div class="price-amt">$999</div>
-        <div class="price-freq">ONE-TIME SETUP</div>
-        <div class="price-annual">Free when you prepay a year<span class="pa-note">Waived on annual Growth or Dominate</span></div>
+        <div class="price-freq">ONE-TIME</div>
+        <div class="price-annual">Included free when you prepay a year<span class="pa-note">Of Growth or Dominate. <span class="p-std">10% off</span><span class="p-founding">50% off for founding clients</span> with a monthly plan.</span></div>
         <ul>
           <li>Full profile audit</li>
           <li>Category correction</li>
@@ -779,8 +779,8 @@
         <div class="price-name">Growth</div>
         <div class="price-amt"><span class="price-was">$699</span><span class="p-std">$699</span><span class="p-founding">$499</span></div>
         <div class="price-freq">PER MONTH</div>
-        <div class="price-annual"><strong><span class="p-std">Or $6,990/yr — save $1,398</span><span class="p-founding">Or $4,990/yr — save $998</span></strong><span class="pa-note">Setup fee waived on annual</span></div>
-        <div class="price-setup"><span class="p-std">Monthly billing adds the one-time $999 Foundation setup.</span><span class="p-founding">Monthly billing adds the Foundation setup, 50% off for founding clients: <strong>$499</strong> instead of $999.</span></div>
+        <div class="price-annual"><strong><span class="p-std">Or $6,990/yr — save $2,297</span><span class="p-founding">Or $4,990/yr — save $1,497</span></strong><span class="pa-note"><span class="p-std">2 months free ($1,398) + Foundation included ($899)</span><span class="p-founding">2 months free ($998) + Foundation included ($499)</span></span></div>
+        <div class="price-setup"><span class="p-std">Paying monthly? You start with the one-time Foundation at 10% off: <strong>$899</strong> instead of $999.</span><span class="p-founding">Paying monthly? You start with the one-time Foundation at 50% off for founding clients: <strong>$499</strong> instead of $999.</span></div>
         <ul>
           <li>2 post options every week, each with a custom branded graphic &mdash; you approve before anything goes live</li>
           <li>Review responses written in your voice</li>
@@ -793,15 +793,15 @@
         <div class="price-best"><b>Best for</b>Ongoing visibility &amp; steady lead flow.</div>
         <div class="price-buy">
           <button type="button" class="buy-btn" data-plan="growth" data-billing="monthly">Start monthly</button>
-          <button type="button" class="buy-btn alt" data-plan="growth" data-billing="annual">Pay yearly, setup waived</button>
+          <button type="button" class="buy-btn alt" data-plan="growth" data-billing="annual">Pay yearly, Foundation included</button>
         </div>
       </div>
       <div class="price-card">
         <div class="price-name">Dominate</div>
         <div class="price-amt"><span class="price-was">$1,799</span><span class="p-std">$1,799</span><span class="p-founding">$1,299</span></div>
         <div class="price-freq">PER MONTH, STARTING</div>
-        <div class="price-annual"><strong><span class="p-std">Or $17,990/yr — save $3,598</span><span class="p-founding">Or $12,990/yr — save $2,598</span></strong><span class="pa-note">Setup fee waived on annual</span></div>
-        <div class="price-setup"><span class="p-std">Monthly billing adds the one-time $999 Foundation setup.</span><span class="p-founding">Monthly billing adds the Foundation setup, 50% off for founding clients: <strong>$499</strong> instead of $999.</span></div>
+        <div class="price-annual"><strong><span class="p-std">Or $17,990/yr — save $4,497</span><span class="p-founding">Or $12,990/yr — save $3,097</span></strong><span class="pa-note"><span class="p-std">2 months free ($3,598) + Foundation included ($899)</span><span class="p-founding">2 months free ($2,598) + Foundation included ($499)</span></span></div>
+        <div class="price-setup"><span class="p-std">Paying monthly? You start with the one-time Foundation at 10% off: <strong>$899</strong> instead of $999.</span><span class="p-founding">Paying monthly? You start with the one-time Foundation at 50% off for founding clients: <strong>$499</strong> instead of $999.</span></div>
         <ul>
           <li>Everything in Growth</li>
           <li>Multiple locations, one plan</li>
@@ -812,11 +812,11 @@
         <div class="price-best"><b>Best for</b>Multi-location or competitive markets. Additional locations quoted per site.</div>
         <div class="price-buy">
           <button type="button" class="buy-btn" data-plan="dominate" data-billing="monthly">Start monthly</button>
-          <button type="button" class="buy-btn alt" data-plan="dominate" data-billing="annual">Pay yearly, setup waived</button>
+          <button type="button" class="buy-btn alt" data-plan="dominate" data-billing="annual">Pay yearly, Foundation included</button>
         </div>
       </div>
     </div>
-    <div class="pricing-note">Every client starts with the one-time Foundation setup (waived when you prepay a year of Growth or Dominate). Monthly plans then run month-to-month &mdash; no long-term contract. Not sure which fits? <a href="#audit">Run your free audit first</a> &mdash; we'll recommend a tier based on what we find.</div>
+    <div class="pricing-note">Every client starts with the one-time Foundation: discounted when you pay monthly, included free when you prepay a year of Growth or Dominate. Monthly plans then run month-to-month &mdash; no long-term contract. Not sure which fits? <a href="#audit">Run your free audit first</a> &mdash; we'll recommend a tier based on what we find.</div>
   </div>
   <script>
     /* Founding Client offer. The spots left come live from Make ("Public - Founding Spots Left"),
@@ -897,8 +897,8 @@
         var pick = function(el){ if(!el) return ''; var x = el.querySelector(founding ? '.p-founding' : '.p-std'); return (x || el).textContent.trim(); };
         var plan = btn.getAttribute('data-plan'), billing = btn.getAttribute('data-billing');
         if (plan === 'foundation') return pick(card.querySelector('.price-amt')) + ' one-time';
-        if (billing === 'annual') return pick(card.querySelector('.price-annual')).replace(/^Or\s+/,'').split(/\s+—/)[0] + ', setup fee waived';
-        return pick(card.querySelector('.price-amt')) + (founding ? '/mo + $499 Foundation setup (50% off)' : '/mo + $999 Foundation setup');
+        if (billing === 'annual') return pick(card.querySelector('.price-annual')).replace(/^Or\s+/,'').split(/\s+—/)[0] + ', Foundation included';
+        return pick(card.querySelector('.price-amt')) + (founding ? '/mo + $499 one-time Foundation (50% off)' : '/mo + $899 one-time Foundation (10% off)');
       }
       function showMsg(text, kind){ msg.textContent = text; msg.className = 'msg show ' + kind; }
       sec.querySelectorAll('.buy-btn').forEach(function(btn){
@@ -1014,7 +1014,7 @@
       </div>
       <div class="faq-item">
         <div class="faq-q">Is there a contract?</div>
-        <p class="faq-a">No long-term contract. Every new client starts with the one-time Foundation setup, and Growth and Dominate then run month-to-month. Prefer to prepay? Annual billing saves you 2 months and waives the setup fee entirely.</p>
+        <p class="faq-a">No long-term contract. Every new client starts with the one-time Foundation (10% off when you pay monthly), and Growth and Dominate then run month-to-month. Prefer to prepay? Annual billing saves you 2 months and includes the Foundation at no charge.</p>
       </div>
       <div class="faq-item">
         <div class="faq-q">What if I don't have a Google Business Profile yet?</div>
