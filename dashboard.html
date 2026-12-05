@@ -615,7 +615,7 @@
     const byDate = {};
     raw.forEach(r => { if (r && r.date) byDate[r.date] = { calls: +r.calls || 0, clicks: +r.clicks || 0, directions: +r.directions || 0, views: +r.views || 0 }; });
     const today = isoDay(new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' })));
-    const fillingFrom = addDaysIso(today, -2);   // Google's last ~2 days are still filling in
+    const fillingFrom = addDaysIso(today, -3);   // Google's last ~3 days are still filling in (views lag the most)
     const allDates = Object.keys(byDate).sort();
     const last = allDates[allDates.length - 1];
     const first = dailyRange >= 9999 ? allDates[0] : addDaysIso(last, -(dailyRange - 1));
@@ -647,7 +647,7 @@
       return `<div class="dp-kpi"><div class="lbl">${label}</div><div class="val">${c}</div><div class="cmp">${cmp}</div></div>`;
     }
     const kpis = `<div class="dp-kpis">${kpi('Customer actions', 'actions')}${kpi('Calls', 'calls')}${kpi('Website clicks', 'clicks')}${kpi('Directions', 'directions')}${kpi('Profile views', 'views')}</div>`;
-    const kpiNote = cur.length ? `<div class="sub" style="margin:-8px 0 20px;font-size:12.5px;color:var(--ink-soft);">Last 7 complete days: ${shortDay(cur[0].date)} – ${shortDay(cur[cur.length - 1].date)}. The 2 most recent days are left out because Google is still filling them in.</div>` : '';
+    const kpiNote = cur.length ? `<div class="sub" style="margin:-8px 0 20px;font-size:12.5px;color:var(--ink-soft);">Last 7 complete days: ${shortDay(cur[0].date)} – ${shortDay(cur[cur.length - 1].date)}. The 3 most recent days are left out because Google is still filling them in.</div>` : '';
 
     // chart
     const W = 900, H = 260, padL = 34, padR = 10, padT = 10, padB = 46;
