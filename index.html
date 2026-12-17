@@ -540,6 +540,19 @@
   .radio-row label{cursor:pointer;gap:10px;}
 </style>
 <script src="https://www.google.com/recaptcha/api.js?render=6LcLhpItAAAAAJMqOPvhZ8_lLzyIS2pglK_BxlpE"></script>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y0PZHG5BZ7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Y0PZHG5BZ7');
+  // Count phone and email taps as visitor actions (the number or address itself is not sent)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (a) gtag('event', a.getAttribute('href').indexOf('tel:') === 0 ? 'phone_click' : 'email_click');
+  });
+</script>
 </head>
 <body>
 

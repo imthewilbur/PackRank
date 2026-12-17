@@ -25,14 +25,27 @@
   footer{background:var(--asphalt);color:#8B8F9C;padding:22px 28px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.8;text-align:center;}
   footer a{color:#8B8F9C;}
 </style>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y0PZHG5BZ7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Y0PZHG5BZ7');
+  // Count phone and email taps as visitor actions (the number or address itself is not sent)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (a) gtag('event', a.getAttribute('href').indexOf('tel:') === 0 ? 'phone_click' : 'email_click');
+  });
+</script>
 </head>
 <body>
 <header><a href="/"><img src="/assets/logo.png" alt="PackRank"></a></header>
 <main>
 <h1>Privacy Policy</h1>
-<p class="updated">Effective December 11, 2026</p>
+<p class="updated">Effective December 17, 2026</p>
 
-<p>This policy explains what information PackRank (a service of ITW Ventures LLC, based in Omaha, Nebraska) collects, how we use it, and the choices you have. We don't sell your information, and we don't use advertising trackers on our website.</p>
+<p>This policy explains what information PackRank (a service of ITW Ventures LLC, based in Omaha, Nebraska) collects, how we use it, and the choices you have. We don't sell your information, and we don't use advertising trackers on our website. We do use Google Analytics to see how visitors use it.</p>
 
 <h2>What we collect</h2>
 <ul>
@@ -43,6 +56,7 @@
 <li><strong>Public business information:</strong> we look up publicly listed details about businesses (name, address, phone, website, rating and a contact email shown on the business's website) from Google and business websites. We use this for audits, reports and occasional business-to-business outreach.</li>
 <li><strong>Emails and messages</strong> you send us.</li>
 <li><strong>Spam protection:</strong> our audit form uses Google reCAPTCHA, which collects information about your device and browser to tell people from bots. Google's <a href="https://policies.google.com/privacy">Privacy Policy</a> and <a href="https://policies.google.com/terms">Terms</a> apply to it.</li>
+<li><strong>Website analytics:</strong> we use Google Analytics to see which pages are visited, how visitors found us, what device they use and which buttons they press. It uses cookies, and Google processes this information under its own Privacy Policy. You can block cookies in your browser or install Google's Analytics opt-out add-on.</li>
 <li><strong>Website logs:</strong> our website host keeps standard technical logs, such as IP addresses, for security.</li>
 </ul>
 
@@ -61,7 +75,7 @@
 <ul>
 <li><strong>Make</strong> (automation platform), which runs our workflows and stores client and lead records.</li>
 <li><strong>Stripe</strong>, for payments and billing.</li>
-<li><strong>Google</strong>, for Business Profile management, business lookups, reCAPTCHA and email.</li>
+<li><strong>Google</strong>, for Business Profile management, business lookups, reCAPTCHA, website analytics and email.</li>
 <li><strong>Zoho</strong>, for email.</li>
 <li><strong>Anthropic and OpenAI</strong>, AI providers that help draft audits, posts, graphics and review replies. We send them business details, not payment information.</li>
 <li><strong>Cloudinary</strong>, which hosts your logo and the graphics we make for your posts.</li>

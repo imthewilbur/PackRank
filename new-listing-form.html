@@ -60,6 +60,19 @@
   #alreadyDone h2, #successArea h2{font-size:26px;margin-bottom:10px;}
   #alreadyDone p, #successArea p{font-size:14px;color:var(--ink-soft);line-height:1.55;max-width:420px;margin:0 auto;}
 </style>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y0PZHG5BZ7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Y0PZHG5BZ7');
+  // Count phone and email taps as visitor actions (the number or address itself is not sent)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (a) gtag('event', a.getAttribute('href').indexOf('tel:') === 0 ? 'phone_click' : 'email_click');
+  });
+</script>
 </head>
 <body>
 
