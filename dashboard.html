@@ -1230,6 +1230,16 @@
         flag += '<button onclick="copyPaymentLink(' + jsStr(r.stripe_checkout_url) + ')" style="white-space:nowrap;font-family:\'IBM Plex Mono\',monospace;font-size:10.5px;color:var(--pin);background:none;border:none;cursor:pointer;padding:0;text-decoration:underline;">Copy payment link</button>';
       }
       flag += '</div>';
+    } else if (status === 'lead' && (r.rank_tag || r.audit_map_rank)) {
+      // Map rank from the free audit (Make 5852707). "Top 3: protect" leads already rank in the map pack.
+      flag = '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;">';
+      if (r.rank_tag) {
+        flag += '<span class="card-flag ok" style="margin-bottom:0;white-space:nowrap;background:rgba(232,84,42,0.12);color:#B8401E;">' + esc(r.rank_tag) + '</span>';
+      }
+      if (r.audit_map_rank) {
+        flag += '<span style="font-size:12px;color:var(--muted, #5B5F6B);">Map rank: ' + esc(r.audit_map_rank) + '</span>';
+      }
+      flag += '</div>';
     }
 
     // One primary button per stage, everything else in the Actions menu.
