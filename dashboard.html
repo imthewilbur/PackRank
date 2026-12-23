@@ -72,6 +72,9 @@
   .column-head-actions .btn{flex:1;font-size:10.5px;padding:6px 8px;}
   .prospect-sub{font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-soft);margin:2px 2px 2px;}
   .prospect-note{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);padding:8px 6px 4px;}
+  .prospect-filter{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-soft);display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none;}
+  .prospect-filter input{margin:0;cursor:pointer;}
+  .link-btn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;}
   .column-body{padding:14px;display:flex;flex-direction:column;gap:12px;min-height:60px;}
   .empty-msg{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);padding:14px 6px;}
 
@@ -338,6 +341,7 @@
           <button class="btn" onclick="doPullProspects()">Pull New</button>
           <button class="btn primary" onclick="doDraftBatch()">Draft Batch</button>
         </div>
+        <label class="prospect-filter"><input type="checkbox" id="prospect-email-only" onchange="setProspectEmailOnly(this.checked)"> Only show prospects with an email</label>
       </div>
       <div class="column-body" id="col-prospect"></div>
     </div>
@@ -1450,9 +1454,27 @@
     }
   }
 
+  // Prospects filter: on by default, remembered on this device. Hides (never deletes)
+  // prospects that have no email address. Untick the box to see them all again.
+  const PROSPECT_EMAIL_ONLY_KEY = 'packrank_prospects_email_only';
+  let lastProspectRecords = [];
+  function prospectEmailOnly(){ return localStorage.getItem(PROSPECT_EMAIL_ONLY_KEY) !== 'off'; }
+  function setProspectEmailOnly(on){
+    localStorage.setItem(PROSPECT_EMAIL_ONLY_KEY, on ? 'on' : 'off');
+    renderProspects(lastProspectRecords);
+  }
+  function hasProspectEmail(r){ return String(r.email || '').trim().length > 0; }
+
   function renderProspects(records){
-    const notContacted = records.filter(r => (r.status || '') === 'not_contacted');
-    const drafted = records.filter(r => (r.status || '') === 'drafted');
+    lastProspectRecords = records;
+    const emailOnly = prospectEmailOnly();
+    const box = document.getElementById('prospect-email-only');
+    if (box) box.checked = emailOnly;
+    const allOpen = records.filter(r => ['not_contacted','drafted'].includes(r.status || ''));
+    const hiddenCount = emailOnly ? allOpen.filter(r => !hasProspectEmail(r)).length : 0;
+    const visible = emailOnly ? records.filter(hasProspectEmail) : records;
+    const notContacted = visible.filter(r => (r.status || '') === 'not_contacted');
+    const drafted = visible.filter(r => (r.status || '') === 'drafted');
     const emailedCount = records.filter(r => (r.status || '') === 'emailed').length;
     const skippedCount = records.filter(r => (r.status || '') === 'skipped').length;
 
@@ -1462,7 +1484,9 @@
     col.innerHTML = '';
 
     if (drafted.length === 0 && notContacted.length === 0) {
-      col.innerHTML = '<div class="empty-msg">Nothing here right now. Use "Pull New" to find prospects by category.</div>';
+      col.innerHTML = hiddenCount > 0
+        ? '<div class="empty-msg">No prospects with an email address right now.</div>'
+        : '<div class="empty-msg">Nothing here right now. Use "Pull New" to find prospects by category.</div>';
     } else {
       if (drafted.length > 0) {
         col.innerHTML += '<div class="prospect-sub">Ready to review (' + drafted.length + ')</div>';
@@ -1472,6 +1496,13 @@
         col.innerHTML += '<div class="prospect-sub">Not yet drafted (' + notContacted.length + ')</div>';
         notContacted.forEach(r => col.appendChild(buildProspectCard(r)));
       }
+    }
+
+    if (hiddenCount > 0) {
+      const hid = document.createElement('div');
+      hid.className = 'prospect-note';
+      hid.innerHTML = hiddenCount + ' without an email hidden \u00b7 <button class="link-btn" onclick="setProspectEmailOnly(false)">Show all</button>';
+      col.appendChild(hid);
     }
 
     if (emailedCount > 0 || skippedCount > 0) {
